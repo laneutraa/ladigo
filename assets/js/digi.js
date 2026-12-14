@@ -45,7 +45,7 @@
   function addon(id) { for (var i = 0; i < C.addons.length; i++) if (C.addons[i].id === id) return C.addons[i]; return null; }
   function contactText() {
     var parts = ["Instagram: @" + C.instagramHandle];
-    if (C.whatsapp) parts.push("WhatsApp: +" + C.whatsapp);
+    if (C.whatsapp) parts.push("WhatsApp: " + (C.whatsappDisplay || "+" + C.whatsapp));
     if (C.phone) parts.push(L("Phone", "Phone") + ": " + C.phone);
     if (C.email) parts.push(L("மின்னஞ்சல்", "E-mail") + ": " + C.email);
     return parts.join("\n");

@@ -163,7 +163,7 @@
     var cards = document.getElementById("contact-cards");
     if (cards) {
       var html = '<a class="contact-card" href="' + C.instagram + '" target="_blank" rel="noopener"><span class="icon i-coral">' + I.insta + "</span><div><b>Instagram</b><span>@" + C.instagramHandle + "</span></div></a>";
-      if (C.whatsapp) html += '<a class="contact-card" href="https://wa.me/' + C.whatsapp + '" target="_blank" rel="noopener"><span class="icon i-teal">' + I.whatsapp + "</span><div><b>WhatsApp</b><span>+" + C.whatsapp + "</span></div></a>";
+      if (C.whatsapp) html += '<a class="contact-card" href="https://wa.me/' + C.whatsapp + '" target="_blank" rel="noopener"><span class="icon i-teal">' + I.whatsapp + "</span><div><b>WhatsApp</b><span>" + (C.whatsappDisplay || "+" + C.whatsapp) + "</span></div></a>";
       if (C.phone) html += '<a class="contact-card" href="tel:' + C.phone.replace(/\s/g, "") + '"><span class="icon i-amber">' + I.phone + "</span><div><b>" + L("அழைக்க", "Call") + "</b><span>" + C.phone + "</span></div></a>";
       if (C.email) html += '<a class="contact-card" href="mailto:' + C.email + '"><span class="icon i-ink">' + I.mail + "</span><div><b>" + L("மின்னஞ்சல்", "E-mail") + "</b><span>" + C.email + "</span></div></a>";
       html += '<div class="contact-card"><span class="icon i-amber">' + I.pin + "</span><div><b>" + L("நாங்கள் சேவை செய்யும் இடம்", "Where we work") + "</b><span>" + t(C.area) + "</span></div></div>";
@@ -217,6 +217,8 @@
     renderPlans();
     renderContact();
     bindContactForm();
+    var note = document.getElementById("form-note");
+    if (note && !C.whatsapp) note.textContent = L("\"அனுப்பு\" அழுத்தினால் உங்கள் message தயாராகி Instagram திறக்கும். அங்கே paste செய்து அனுப்புங்கள்.", "When you press Send, your message is copied and Instagram opens. Paste it there and send it.");
     document.dispatchEvent(new CustomEvent("ladigo:lang", { detail: lang }));
   }
 

@@ -171,9 +171,9 @@ window.LADIGO_EN = {
   /* Contact */
   "ct.eyebrow": "Contact",
   "ct.h1": "Tell us about your shop. We'll take care of the rest.",
-  "ct.lead": "Send us a message on Instagram, or fill in the form below.",
+  "ct.lead": "Reach us on WhatsApp, by phone or on Instagram, or fill in the form below.",
   "ct.form.h": "Send us a message",
-  "ct.form.note": "When you press Send, your message is copied and Instagram opens. Paste it there and send it.",
+  "ct.form.note": "When you press Send, WhatsApp opens with your message filled in. Press Send there.",
   "ct.f.name": "Your name",
   "ct.f.shop": "Shop name",
   "ct.f.town": "Town",
@@ -196,5 +196,5 @@ window.LADIGO_EN = {
   "faq.5.q": "Can I get a plan made for my shop?",
   "faq.5.a": "Yes. We adjust the plan to your goals and budget.",
   "faq.6.q": "How do we get started?",
-  "faq.6.a": "Send us a message on Instagram. After a short chat, we'll fix the date of your first shoot."
+  "faq.6.a": "Send us a message on WhatsApp or Instagram. After a short chat, we'll fix the date of your first shoot."
 };

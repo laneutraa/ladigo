@@ -12,8 +12,9 @@ window.LADIGO = {
   instagram: "https://www.instagram.com/__moovi__/",
   instagramHandle: "__moovi__",
   instagramDm: "https://ig.me/m/__moovi__",
-  whatsapp: "",          // digits only with country code, e.g. "919876543210" (placeholder: not set yet)
-  phone: "",             // e.g. "+91 98765 43210" (placeholder: not set yet)
+  whatsapp: "918681003310",   // digits only with country code
+  whatsappDisplay: "+91 86810 03310",
+  phone: "+91 86810 03310",
   email: "",             // e.g. "hello@ladigo.in" (placeholder: not set yet)
   area: { en: "Tamil Nadu, India", ta: "தமிழ்நாடு, இந்தியா" },
 
