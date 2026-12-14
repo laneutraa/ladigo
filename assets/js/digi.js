@@ -216,7 +216,7 @@
     box.setAttribute("aria-label", L("டிஜி, LaDigo உதவியாளர்", "Digi, the LaDigo helper"));
     box.innerHTML =
       '<div class="digi-head">' + FACE +
-        '<div class="digi-title"><b>' + L("டிஜி", "Digi") + "</b><span><i class=\"dot\"></i>" + L("LaDigo உதவியாளர்", "LaDigo assistant") + "</span></div>" +
+        '<div class="digi-title"><b>' + L("டிஜி", "Digi") + "</b><span><i class=\"dot\"></i>" + "<em class=\"br\">LaDigo </em>" + L("உதவியாளர்", "assistant") + "</span></div>" +
         '<button type="button" class="d-lang" lang="' + (lang === "ta" ? "en" : "ta") + '" aria-label="' + (lang === "ta" ? "Switch to English" : "தமிழுக்கு மாற்று") + '">' + (lang === "ta" ? "EN" : "த") + "</button>" +
         '<button type="button" class="d-speak" aria-pressed="' + speakOn + '" aria-label="' + L("பதில்களைப் படித்துக் காட்டு", "Read answers aloud") + '" title="' + L("பதில்களைப் படித்துக் காட்டு", "Read answers aloud") + '">' + IC.speak + "</button>" +
         '<button type="button" class="d-clear" aria-label="' + L("Chat-ஐ அழி (இந்த device-இல் மட்டும் சேமிக்கப்படுகிறது)", "Clear this chat (it is kept only on this device)") + '" title="' + L("Chat-ஐ அழி", "Clear this chat") + '">' + IC.clear + "</button>" +

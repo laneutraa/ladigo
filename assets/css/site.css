@@ -306,6 +306,8 @@ textarea { min-height: 110px; resize: vertical; }
 .digi-title span { font-size: .78rem; color: #cfcae6; }
 .digi-title .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #3ddc84; margin-right: 6px; vertical-align: 1px; }
 .digi-head .d-lang { font-weight: 700; padding: 0 6px; }
+.digi-title .br { font-style: normal; }
+@media (max-width: 400px) { .digi-title .br { display: none; } }
 @media (max-width: 520px) {
   .digi-head { gap: 5px; padding: 10px 8px 10px 10px; }
   .digi-head button { height: 32px; min-width: 32px; padding: 0 6px; }
