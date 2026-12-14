@@ -61,6 +61,7 @@
   };
 
   var TOPICS = [
+    { id: "enquiry", flow: true, keys: ["enquiry", "enquire", "inquiry", "inquire", "send enquiry", "send an enquiry", "interested", "book", "booking", "quote", "call me", "call back", "callback", "whatsapp enquiry", "enquiry anuppu", "விசாரணை", "விசாரிக்க", "சேர விருப்பம்", "பதிவு"] },
     { id: "greet", keys: ["hi", "hello", "hey", "hai", "vanakkam", "vanakam", "வணக்கம்", "good morning", "good evening"],
       answer: function () { return L("வணக்கம்! நான் டிஜி. LaDigo-வின் plans, விலை, reels, Google Maps பற்றி கேளுங்கள்.", "Vanakkam! I'm Digi. Ask me about LaDigo's plans, prices, reels or Google Maps."); } },
     { id: "who", keys: ["who are you", "about", "ladigo", "லாடிகோ", "yaar", "யார்", "company", "agency", "what is"],
@@ -104,11 +105,11 @@
       answer: function () { return L("உங்கள் கடையைச் சுற்றியுள்ள சில கிலோமீட்டருக்குள் சரியான மக்களுக்கு மட்டும் Instagram, Facebook ads அமைத்துக் கண்காணிக்கிறோம். Pro plan-இல் சேர்ந்துள்ளது. Ad செலவை நீங்களே Meta-க்கு நேரடியாகச் செலுத்துவீர்கள்; சிறிய budget-இல் தொடங்கலாம்.", "We set up and watch Instagram and Facebook ads shown only to the right people within a few kilometres of your shop. It's included in the Pro plan. You pay the ad budget straight to Meta, and you can start small."); },
       links: ["ads"] },
     { id: "contact", keys: ["contact", "instagram", "insta", "ig", "dm", "whatsapp", "phone", "number", "call", "mobile no", "email", "mail", "reach", "talk", "தொடர்பு", "பேச", "நம்பர்", "எண்", "contact pannanum"],
-      answer: function () { return L("எங்களைத் தொடர்பு கொள்ள:", "You can reach us here:") + "\n" + contactText(); },
-      links: ["insta", "contact"] },
+      answer: function () { return L("எங்களைத் தொடர்பு கொள்ள:", "You can reach us here:") + "\n" + contactText() + (C.whatsapp ? "\n\n" + L("உங்கள் விவரங்களை இங்கேயே சொன்னால், WhatsApp message-ஐ நான் தயார் செய்கிறேன்.", "Tell me your details here and I'll get a WhatsApp message ready for you.") : ""); },
+      links: ["enq", "insta", "contact"] },
     { id: "start", keys: ["start", "begin", "join", "how to start", "get started", "sign up", "epdi start", "eppadi", "epdi", "thodanga", "ஆரம்ப", "தொடங்க", "எப்படி", "first step", "onboard"],
-      answer: function () { return L("தொடங்குவது எளிது:\n1. Instagram-இல் message அனுப்புங்கள்.\n2. உங்கள் கடை, இலக்கு பற்றி ஒரு சிறிய பேச்சு.\n3. Plan-ஐ முடிவு செய்து, முதல் shoot தேதியை வைப்போம்.", "Getting started is easy:\n1. Send us a message on Instagram.\n2. A short chat about your shop and your goals.\n3. We pick a plan and set the date of your first shoot."); },
-      links: ["insta", "contact"] },
+      answer: function () { return L("தொடங்குவது எளிது:\n1. WhatsApp அல்லது Instagram-இல் message அனுப்புங்கள்.\n2. உங்கள் கடை, இலக்கு பற்றி ஒரு சிறிய பேச்சு.\n3. Plan-ஐ முடிவு செய்து, முதல் shoot தேதியை வைப்போம்.", "Getting started is easy:\n1. Send us a message on WhatsApp or Instagram.\n2. A short chat about your shop and your goals.\n3. We pick a plan and set the date of your first shoot."); },
+      links: ["enq", "insta", "contact"] },
     { id: "results", keys: ["result", "results", "how long", "how soon", "when will", "followers", "views", "sales", "customers", "growth time", "evlo naal", "eppo", "palan", "பலன்", "எவ்வளவு நாள்", "எப்போ", "வாடிக்கையாளர்"],
       answer: function () { return L("தொடர்ந்து post செய்தால் பெரும்பாலான கடைகள் முதல் சில வாரங்களிலேயே அதிகப் பார்வைகள், messages-ஐப் பார்க்கின்றன. நிலையான வளர்ச்சிக்கு குறைந்தது 3 மாதங்கள் கொடுங்கள். ஒவ்வொரு மாதமும் எளிய அறிக்கை தருவோம். எண்ணிக்கைகளுக்கு உத்தரவாதம் தர மாட்டோம், ஆனால் நேர்மையாக அளந்து சொல்வோம்.", "When posting is steady, most shops see more views and messages within the first few weeks. Give it at least 3 months for steady growth. We send a simple report every month. We don't promise numbers, but we measure honestly and tell you."); } },
     { id: "changes", keys: ["change", "changes", "revision", "revisions", "edit", "approve", "approval", "correction", "maathu", "maatha", "மாற்ற", "திருத்த", "ok"],
@@ -130,8 +131,8 @@
       answer: function () { return L("Instagram, Facebook இரண்டையும் நிர்வகிக்கிறோம்; Pro plan-இல் YouTube Shorts-உம் உண்டு. உங்களுக்கு page இல்லையென்றால் புதிதாக அமைத்துத் தருகிறோம். Page எப்போதும் உங்கள் பெயரிலேயே இருக்கும்.", "We manage Instagram and Facebook; the Pro plan adds YouTube Shorts. If you don't have a page yet, we set one up. The page always stays in your name."); },
       links: ["services"] },
     { id: "thanks", keys: ["thanks", "thank you", "thankyou", "thx", "nandri", "nanri", "நன்றி", "super", "great", "ok thanks"],
-      answer: function () { return L("நன்றி! வேறு ஏதாவது கேள்வி இருந்தால் கேளுங்கள். பேசத் தயாரானதும் Instagram-இல் message அனுப்புங்கள்.", "You're welcome! Ask me anything else. When you're ready to talk, message us on Instagram."); },
-      links: ["insta"] }
+      answer: function () { return L("நன்றி! வேறு ஏதாவது கேள்வி இருந்தால் கேளுங்கள். பேசத் தயாரானதும் WhatsApp-இல் enquiry அனுப்பலாம்.", "You're welcome! Ask me anything else. When you're ready to talk, send us an enquiry on WhatsApp."); },
+      links: ["enq", "insta"] }
   ];
 
   var TANGLISH = ["evlo", "evlavu", "evvalavu", "enna", "epdi", "eppadi", "panreenga", "pannuveenga", "seiveenga", "venum", "vennum", "irukka", "iruka", "irukku", "eppo", "naal", "kadai", "sollunga", "vanakkam", "vanakam", "nandri", "nanri", "illa", "illama", "aama", "enga", "engey", "oru", "kudunga", "theriyuma", "panna", "pannanum", "maathu", "maatha", "palan", "kaasu", "panam", "thodanga", "nirutha", "rathu", "unga", "enaku", "enakku", "naanga", "neenga", "kammi", "kuraivu", "yaar"];
@@ -164,7 +165,7 @@
   function fallback() {
     return {
       text: L("மன்னிக்கவும், அது எனக்குச் சரியாகப் புரியவில்லை. விலை, plans, reels, Google Maps, ads, எப்படித் தொடங்குவது என்று கேட்கலாம். அல்லது Instagram-இல் நேரடியாகக் கேளுங்கள், நாங்கள் பதில் தருவோம்.", "Sorry, I didn't quite get that. You can ask about prices, plans, reels, Google Maps, ads or how to get started. Or ask us directly on Instagram and we'll reply."),
-      links: ["insta", "pricing"]
+      links: ["enq", "insta", "pricing"]
     };
   }
 
@@ -192,6 +193,7 @@
     { ta: "ஒரு reel மட்டும்", en: "Just one reel", q: { ta: "Plan இல்லாமல் ஒரு reel மட்டும் கிடைக்குமா?", en: "Can I get a single reel without a plan?" } },
     { ta: "தொடர்பு", en: "Contact", q: { ta: "உங்களை எப்படித் தொடர்பு கொள்வது?", en: "How can I contact you?" } }
   ];
+  CHIPS.unshift({ ta: "WhatsApp-இல் enquiry", en: "Enquire on WhatsApp", act: "enq" });
 
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 
@@ -236,7 +238,7 @@
     };
     box.querySelector(".d-clear").onclick = function () { history = []; save(); build(); focusInput(); };
     box.querySelectorAll("[data-chip]").forEach(function (b) {
-      b.onclick = function () { ask(CHIPS[+b.getAttribute("data-chip")].q[lang]); };
+      b.onclick = function () { var c = CHIPS[+b.getAttribute("data-chip")]; if (c.act === "enq") startEnquiry(); else ask(c.q[lang]); };
     });
     box.querySelector(".digi-form").onsubmit = function (e) {
       e.preventDefault();
@@ -247,30 +249,140 @@
     };
     var mic = box.querySelector(".mic");
     if (SR) mic.onclick = function () { listen(mic); };
+    if (enq) askStep();   // language changed mid-enquiry: ask the current question again
   }
 
-  function bubble(who, text, links) {
+  function bubble(who, text, links, opts) {
     var d = document.createElement("div");
     d.className = "msg " + who;
     d.textContent = text;
+    var row = null;
+    function add(el) {
+      if (!row) { row = document.createElement("div"); row.className = "go-row"; d.appendChild(row); }
+      row.appendChild(el);
+    }
     (links || []).forEach(function (k) {
-      var l = LINK[k]; if (!l) return;
+      if (k === "enq") {
+        if (enq) return;   // already collecting an enquiry
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "go"; b.textContent = L("WhatsApp-இல் enquiry அனுப்ப", "Send an enquiry on WhatsApp");
+        b.onclick = startEnquiry; add(b); return;
+      }
+      var l = typeof k === "object" ? k : LINK[k]; if (!l) return;
       var a = document.createElement("a");
-      a.className = "go"; a.href = l.href; a.textContent = l[lang];
+      a.className = "go" + (l.cls ? " " + l.cls : ""); a.href = l.href; a.textContent = l[lang] || l.en;
       if (l.ext) { a.target = "_blank"; a.rel = "noopener"; }
-      d.appendChild(document.createElement("br"));
-      d.appendChild(a);
+      add(a);
+    });
+    (opts || []).forEach(function (o) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "go opt"; b.textContent = o.label;
+      b.onclick = function () { if (d.dataset.used) return; d.dataset.used = "1"; o.run(); };
+      add(b);
     });
     return d;
   }
 
+  /* ---------- enquiry to WhatsApp ----------
+   * Digi asks a few questions, then builds a message and opens WhatsApp to the
+   * LaDigo number with it filled in. Nothing is sent until the visitor presses Send in WhatsApp.
+   */
+  var enq = null;   // { step, data } while collecting
+  var STEPS = [
+    { key: "name", q: function () { return L("சரி! WhatsApp-இல் அனுப்ப ஒரு சிறிய enquiry தயார் செய்வோம். உங்கள் பெயர் என்ன?", "Sure! Let's get a short enquiry ready to send on WhatsApp. What's your name?"); } },
+    { key: "shop", q: function () { return L("உங்கள் கடையின் பெயர்?", "What's your shop called?"); }, skip: true },
+    { key: "town", q: function () { return L("எந்த ஊர்?", "Which town is it in?"); }, skip: true },
+    { key: "need", q: function () { return L("உங்களுக்கு என்ன தேவை? (எ.கா. reels, Google Maps, Instagram page)", "What do you need? (e.g. reels, Google Maps, an Instagram page)"); }, skip: true },
+    { key: "plan", q: function () { return L("எந்த plan-இல் விருப்பம்?", "Which plan are you interested in?"); }, plans: true }
+  ];
+  function label(k) {
+    return { name: L("பெயர்", "Name"), shop: L("கடை", "Shop"), town: L("ஊர்", "Town"), need: L("தேவை", "Need"), plan: "Plan" }[k];
+  }
+  function botSay(text, links, opts, keep) {
+    var log = box.querySelector(".digi-log");
+    if (keep !== false) { history.push({ who: "bot", text: text, links: links || [] }); save(); }
+    log.appendChild(bubble("bot", text, links, opts));
+    log.scrollTop = log.scrollHeight;
+    speak(text);
+  }
+  function meSay(text) {
+    var log = box.querySelector(".digi-log");
+    history.push({ who: "me", text: text }); save();
+    log.appendChild(bubble("me", text));
+    log.scrollTop = log.scrollHeight;
+  }
+  function startEnquiry() {
+    if (box.hidden) open();
+    enq = { step: 0, data: {} };
+    askStep();
+    focusInput();
+  }
+  function cancelEnquiry() {
+    enq = null;
+    botSay(L("சரி, enquiry ரத்து செய்யப்பட்டது. வேறு ஏதாவது கேளுங்கள்.", "OK, I've stopped the enquiry. Ask me anything else."), ["enq"]);
+  }
+  function stepOpts(st) {
+    var o = [];
+    if (st.plans) {
+      C.plans.forEach(function (p) { o.push({ label: t(p.name), run: function () { answerStep(t(p.name) + " (" + rupees(p.price) + " / " + L("மாதம்", "month") + ")"); } }); });
+      o.push({ label: L("ஒருமுறை சேவை", "One-off service"), run: function () { answerStep(L("ஒருமுறை சேவை மட்டும்", "A one-off service only")); } });
+      o.push({ label: L("இன்னும் முடிவு செய்யவில்லை", "Not sure yet"), run: function () { answerStep(L("இன்னும் முடிவு செய்யவில்லை", "Not sure yet")); } });
+    } else if (st.skip) {
+      o.push({ label: L("தவிர்", "Skip"), run: function () { answerStep(""); } });
+    }
+    o.push({ label: L("ரத்து", "Cancel"), run: function () { meSay(L("ரத்து", "Cancel")); cancelEnquiry(); } });
+    return o;
+  }
+  function askStep() {
+    var st = STEPS[enq.step];
+    botSay(st.q(), [], stepOpts(st), false);
+  }
+  function answerStep(v) {
+    if (!enq) return;
+    meSay(v || L("(தவிர்த்தேன்)", "(skipped)"));
+    enq.data[STEPS[enq.step].key] = v;
+    enq.step++;
+    if (enq.step < STEPS.length) { setTimeout(askStep, 200); return; }
+    var data = enq.data; enq = null;
+    setTimeout(function () { finishEnquiry(data); }, 200);
+  }
+  function enquiryText(data) {
+    var lines = [L("வணக்கம் LaDigo!", "Hello LaDigo!")];
+    STEPS.forEach(function (st) { if (data[st.key]) lines.push(label(st.key) + ": " + data[st.key]); });
+    lines.push(L("(LaDigo website-இல் டிஜி வழியாக)", "(Sent via Digi on the LaDigo website)"));
+    return lines.join("\n");
+  }
+  function finishEnquiry(data) {
+    var text = enquiryText(data);
+    if (C.whatsapp) {
+      botSay(L("உங்கள் message தயார்:", "Your message is ready:") + "\n\n" + text + "\n\n" +
+        L("கீழே உள்ள button-ஐத் தொட்டால் WhatsApp இந்த message-உடன் திறக்கும். அங்கே Send அழுத்தினால் தான் எங்களுக்கு வரும்.", "Tap the button below to open WhatsApp with this message. It reaches us only when you press Send there."),
+        [{ href: "https://wa.me/" + C.whatsapp + "?text=" + encodeURIComponent(text), ta: "WhatsApp-இல் திற", en: "Open in WhatsApp", ext: true, cls: "wa" }]);
+    } else {
+      botSay(L("உங்கள் message தயார்:", "Your message is ready:") + "\n\n" + text + "\n\n" +
+        L("இதை copy செய்து Instagram-இல் அனுப்புங்கள்.", "Copy it and send it to us on Instagram."), ["insta"]);
+    }
+  }
+
   function ask(q) {
+    if (enq) {
+      if (/^\s*(cancel|stop|ரத்து|வேண்டாம்|rathu|venam|vendam)\s*$/i.test(q)) { meSay(q); cancelEnquiry(); return; }
+      if (STEPS[enq.step].plans) {
+        var n = norm(q), picked = null;
+        C.plans.forEach(function (p) { if (n.indexOf(norm(p.name.en).trim()) !== -1 || n.indexOf(p.name.ta) !== -1) picked = p; });
+        if (picked) q = t(picked.name) + " (" + rupees(picked.price) + " / " + L("மாதம்", "month") + ")";
+      }
+      answerStep(q);
+      return;
+    }
     var detected = detectLang(q);
     if (detected !== lang) { lang = detected; build(); }
     var log = box.querySelector(".digi-log");
     history.push({ who: "me", text: q });
     log.appendChild(bubble("me", q));
-    var tp = find(q), ans = tp ? { text: tp.answer(), links: tp.links || [] } : fallback();
+    var tp = find(q);
+    if (tp && tp.flow) { save(); startEnquiry(); return; }
+    var ans = tp ? { text: tp.answer(), links: tp.links || [] } : fallback();
     history.push({ who: "bot", text: ans.text, links: ans.links });
     save();
     setTimeout(function () {

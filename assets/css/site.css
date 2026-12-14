@@ -314,6 +314,14 @@ textarea { min-height: 110px; resize: vertical; }
 .msg.bot { background: #fff; border: 1px solid var(--line); align-self: flex-start; border-bottom-left-radius: 4px; }
 .msg.me { background: var(--coral); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
 .msg .go { display: inline-block; margin-top: 8px; background: #fff1e0; color: var(--coral-dark); border-radius: 999px; padding: 4px 12px; font-weight: 600; text-decoration: none; font-size: .88rem; margin-right: 6px; }
+.msg .go-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.msg .go-row .go { margin: 0; }
+.msg button.go { border: 0; cursor: pointer; font-family: inherit; line-height: 1.5; }
+.msg .go.opt { background: #fff; border: 1.5px solid var(--line); color: var(--ink); font-weight: 500; }
+.msg .go.opt:hover { border-color: var(--coral); }
+.msg[data-used] .go.opt { opacity: .5; cursor: default; }
+.msg .go.wa { background: #25d366; color: #fff; padding: 8px 16px; font-size: .95rem; }
+.digi-chips button:first-child { border-color: #25d366; color: #128c4b; font-weight: 600; }
 .digi-chips { display: flex; gap: 8px; overflow-x: auto; padding: 10px 12px; border-top: 1px solid var(--line); background: #fff; }
 .digi-chips button { flex: none; background: #fff; border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; font-family: inherit; font-size: .88rem; color: var(--ink); }
 .digi-chips button:hover { border-color: var(--coral); }
