@@ -315,7 +315,6 @@
   }
   function meSay(text) {
     var log = box.querySelector(".digi-log");
-    history.push({ who: "me", text: text }); save();
     log.appendChild(bubble("me", text));
     log.scrollTop = log.scrollHeight;
   }
