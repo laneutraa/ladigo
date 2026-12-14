@@ -2,7 +2,7 @@
  * LaDigo site settings.
  * Change the details here and every page and the Digi chat helper pick them up.
  *
- * PLACEHOLDERS: the prices, the WhatsApp number and the e-mail below are
+ * PLACEHOLDERS: the prices and the e-mail below are
  * waiting for VP to confirm. Leave a value empty ("") to hide it on the site.
  */
 window.LADIGO = {
