@@ -299,9 +299,16 @@ textarea { min-height: 110px; resize: vertical; }
 @media (max-width: 520px) { .digi { right: 12px; bottom: 12px; height: calc(100vh - 24px); } }
 .digi-head { background: var(--ink); color: #fff; display: flex; align-items: center; gap: 10px; padding: 12px 12px 12px 14px; }
 .digi-head svg.face { width: 44px; height: 44px; flex: none; }
-.digi-title { flex: 1; min-width: 0; }
-.digi-title b { display: block; font-size: 1rem; }
+.digi-title { flex: 1; min-width: 0; line-height: 1.25; }
+.digi-title b, .digi-title span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.digi-title b { font-size: 1.05rem; }
 .digi-title span { font-size: .78rem; color: #cfcae6; }
+.digi-title .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #3ddc84; margin-right: 6px; vertical-align: 1px; }
+.digi-head .d-lang { font-weight: 700; min-width: 36px; }
+@media (max-width: 520px) {
+  .digi-head { gap: 8px; padding: 10px; }
+  .digi-head svg.face { width: 40px; height: 40px; }
+}
 .digi-head button {
   background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .25); color: #fff; border-radius: 10px; height: 36px; min-width: 36px;
   display: grid; place-items: center; cursor: pointer; font-family: inherit; font-weight: 600; font-size: .85rem; padding: 0 8px;

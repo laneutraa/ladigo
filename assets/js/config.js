@@ -11,7 +11,7 @@ window.LADIGO = {
   // Contact
   instagram: "https://www.instagram.com/__moovi__/",
   instagramHandle: "__moovi__",
-  instagramDm: "https://ig.me/m/__moovi__",
+  instagramDm: "https://www.instagram.com/__moovi__/",
   whatsapp: "918681003310",   // digits only with country code
   whatsappDisplay: "+91 86810 03310",
   phone: "+91 86810 03310",

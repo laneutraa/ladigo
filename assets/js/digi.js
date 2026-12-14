@@ -19,14 +19,22 @@
 
   /* ---------- mascot ---------- */
   var FACE = '<svg class="face" viewBox="0 0 64 64" aria-hidden="true">' +
-    '<circle cx="32" cy="32" r="30" fill="#ff5a36"/>' +
-    '<path d="M32 2a30 30 0 0 1 30 30H2A30 30 0 0 1 32 2z" fill="#ff7a55"/>' +
-    '<rect x="14" y="20" width="36" height="26" rx="12" fill="#fff"/>' +
-    '<circle cx="25" cy="32" r="4" fill="#17132e"/><circle cx="39" cy="32" r="4" fill="#17132e"/>' +
-    '<circle cx="26.3" cy="30.6" r="1.3" fill="#fff"/><circle cx="40.3" cy="30.6" r="1.3" fill="#fff"/>' +
-    '<path d="M27 39q5 4 10 0" stroke="#17132e" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
-    '<line x1="32" y1="8" x2="32" y2="16" stroke="#17132e" stroke-width="2.5" stroke-linecap="round"/>' +
-    '<circle cx="32" cy="7" r="3.5" fill="#ffc23d"/>' +
+    '<circle cx="32" cy="32" r="30" fill="#ffe2d3"/>' +
+    '<path d="M12 54 Q14 43 32 42 Q50 43 52 54 A30 30 0 0 1 12 54Z" fill="#1fa89a"/>' +
+    '<path d="M27 42 L32 49 L37 42Z" fill="#fff"/>' +
+    '<rect x="28" y="35" width="8" height="8" rx="3" fill="#a8683f"/>' +
+    '<path d="M19 33 Q17 15 32 14 Q47 15 45 33 Q46 41 41 44 L23 44 Q18 41 19 33Z" fill="#2b1a14"/>' +
+    '<ellipse cx="32" cy="28.5" rx="10.5" ry="12" fill="#b9784f"/>' +
+    '<path d="M21.5 27 Q22 17 32 16.5 Q41 17 42.5 25 Q37 22 33 19 Q29 24 21.5 27Z" fill="#2b1a14"/>' +
+    '<path d="M25.5 25.6 Q27.5 24.6 29.5 25.6M34.5 25.6 Q36.5 24.6 38.5 25.6" stroke="#2b1a14" stroke-width="1.1" fill="none" stroke-linecap="round"/>' +
+    '<ellipse cx="27.6" cy="29" rx="1.4" ry="1.8" fill="#17132e"/><ellipse cx="36.4" cy="29" rx="1.4" ry="1.8" fill="#17132e"/>' +
+    '<circle cx="25.5" cy="33" r="1.8" fill="#ff7a6b" opacity=".35"/><circle cx="38.5" cy="33" r="1.8" fill="#ff7a6b" opacity=".35"/>' +
+    '<path d="M28.6 33.8 Q32 37 35.4 33.8" stroke="#6b2d1d" stroke-width="1.4" fill="#fff" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<circle cx="32" cy="22.6" r=".9" fill="#ff5a36"/>' +
+    '<path d="M19.6 28 Q19 11 32 11 Q45 11 44.4 28" stroke="#17132e" stroke-width="2.2" fill="none"/>' +
+    '<rect x="17.4" y="25" width="4.4" height="8" rx="2.2" fill="#ff5a36"/><rect x="42.2" y="25" width="4.4" height="8" rx="2.2" fill="#ff5a36"/>' +
+    '<path d="M19.6 32.5 Q20 38.5 26 38" stroke="#17132e" stroke-width="1.6" fill="none" stroke-linecap="round"/>' +
+    '<circle cx="26.6" cy="37.9" r="1.5" fill="#17132e"/>' +
     '</svg>';
   var IC = {
     speak: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>',
@@ -208,8 +216,8 @@
     box.setAttribute("aria-label", L("டிஜி, LaDigo உதவியாளர்", "Digi, the LaDigo helper"));
     box.innerHTML =
       '<div class="digi-head">' + FACE +
-        '<div class="digi-title"><b>' + L("டிஜி, LaDigo உதவியாளர்", "Digi, the LaDigo helper") + "</b><span>" + L("English, தமிழ், Tanglish-இல் பதில்கள்", "Answers in English, தமிழ் or Tanglish") + "</span></div>" +
-        '<button type="button" class="d-lang" lang="' + (lang === "ta" ? "en" : "ta") + '">' + (lang === "ta" ? "English" : "தமிழ்") + "</button>" +
+        '<div class="digi-title"><b>' + L("டிஜி", "Digi") + "</b><span><i class=\"dot\"></i>" + L("LaDigo உதவியாளர்", "LaDigo assistant") + "</span></div>" +
+        '<button type="button" class="d-lang" lang="' + (lang === "ta" ? "en" : "ta") + '" aria-label="' + (lang === "ta" ? "Switch to English" : "தமிழுக்கு மாற்று") + '">' + (lang === "ta" ? "EN" : "த") + "</button>" +
         '<button type="button" class="d-speak" aria-pressed="' + speakOn + '" aria-label="' + L("பதில்களைப் படித்துக் காட்டு", "Read answers aloud") + '" title="' + L("பதில்களைப் படித்துக் காட்டு", "Read answers aloud") + '">' + IC.speak + "</button>" +
         '<button type="button" class="d-clear" aria-label="' + L("Chat-ஐ அழி (இந்த device-இல் மட்டும் சேமிக்கப்படுகிறது)", "Clear this chat (it is kept only on this device)") + '" title="' + L("Chat-ஐ அழி", "Clear this chat") + '">' + IC.clear + "</button>" +
         '<button type="button" class="d-close" aria-label="' + L("மூடு", "Close chat") + '">' + IC.close + "</button>" +
