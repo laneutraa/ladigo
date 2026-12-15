@@ -373,3 +373,101 @@ textarea { min-height: 110px; resize: vertical; }
 .plans.web4 .price { font-size: 2rem; line-height: 1.25; }
 .plans.web4 .price .unit { display: block; font-size: .9rem; margin-top: 2px; }
 .plans.web4 .badge { white-space: nowrap; font-size: .72rem; left: 18px; }
+
+/* ===== Motion and hover effects (assets/js/fx.js). Off with reduced motion. ===== */
+.fx-progress { position: fixed; left: 0; top: 0; right: 0; height: 3px; z-index: 60; transform: scaleX(0); transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--coral), var(--amber), #e2457d); pointer-events: none; }
+
+/* Words rise in, one after another */
+.fx .words .w { display: inline-block; }
+.fx .hero h1.words .w, .fx .page-hero h1.words .w { animation: fxWord .7s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 70ms + 80ms); }
+.fx main h2.words .w { opacity: 0; translate: 0 .55em; transition: opacity .55s ease, translate .6s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--i) * 45ms); }
+.fx main h2.words.in .w { opacity: 1; translate: 0 0; }
+@keyframes fxWord { from { opacity: 0; transform: translateY(.6em) rotate(2deg); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+.fx .hero .eyebrow, .fx .page-hero .eyebrow { animation: fxPop .6s cubic-bezier(.2,.8,.2,1) both; }
+.fx .hero .lead, .fx .hero .btn-row, .fx .hero .hero-points, .fx .page-hero .lead { animation: fxUp .7s cubic-bezier(.2,.8,.2,1) both; animation-delay: .45s; }
+.fx .hero .btn-row { animation-delay: .6s; } .fx .hero .hero-points { animation-delay: .75s; }
+@keyframes fxUp { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
+@keyframes fxPop { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
+
+/* Moving colour on the highlighted words of the main heading */
+.fx .hero h1 .accent .w { background: linear-gradient(90deg, var(--coral), var(--amber), #e2457d, var(--coral)); background-size: 300% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; animation: fxWord .7s cubic-bezier(.2,.8,.2,1) both, fxShift 6s linear infinite;
+  animation-delay: calc(var(--i) * 70ms + 80ms), 0s; }
+@keyframes fxShift { to { background-position: 300% 0; } }
+
+/* Scroll reveal */
+.fx .rv { opacity: 0; translate: 0 28px; transition: opacity .7s ease, translate .8s cubic-bezier(.2,.8,.2,1), transform .25s ease, box-shadow .25s ease, border-color .25s ease; transition-delay: var(--d, 0ms), var(--d, 0ms), 0s, 0s, 0s; }
+.fx .rv.in { opacity: 1; translate: 0 0; }
+.fx main h2.rv { translate: none; opacity: 1; }
+
+/* Hero: the phone floats, the blob changes shape, cards bob; mouse moves them in depth */
+.fx .blob { animation: fxBlob 12s ease-in-out infinite alternate; translate: calc(var(--px, 0) * -30px) calc(var(--py, 0) * -30px); transition: translate .4s ease-out; }
+@keyframes fxBlob {
+  0% { border-radius: 46% 54% 40% 60% / 50% 40% 60% 50%; transform: rotate(0deg) scale(1); }
+  50% { border-radius: 60% 40% 55% 45% / 40% 60% 40% 60%; transform: rotate(8deg) scale(1.04); }
+  100% { border-radius: 40% 60% 48% 52% / 58% 44% 56% 42%; transform: rotate(-6deg) scale(.98); }
+}
+.fx .phone { animation: fxFloat 6s ease-in-out infinite; translate: calc(var(--px, 0) * 14px) calc(var(--py, 0) * 14px); transition: translate .4s ease-out; }
+.fx .float-card { animation: fxFloat 5s ease-in-out infinite; translate: calc(var(--px, 0) * 40px) calc(var(--py, 0) * 40px); transition: translate .4s ease-out; }
+.fx .fc2 { animation-delay: -2.5s; }
+@keyframes fxFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+.fx .tile { animation: fxTile 4s ease-in-out infinite; animation-delay: calc(var(--t, 0) * .35s); }
+.t1 { --t: 0; } .t2 { --t: 1; } .t3 { --t: 2; } .t4 { --t: 3; } .t5 { --t: 4; } .t6 { --t: 5; } .t7 { --t: 6; } .t8 { --t: 7; } .t9 { --t: 8; }
+@keyframes fxTile { 0%, 80%, 100% { filter: none; } 88% { filter: brightness(1.25) saturate(1.2); } }
+
+/* Buttons: tap ripple everywhere, gentle pull toward the mouse on computers */
+.fx .btn, .fx .digi-chips button { position: relative; overflow: hidden; isolation: isolate; }
+.fx .btn { transition: transform .2s ease, translate .25s cubic-bezier(.2,.8,.2,1), background .2s ease, box-shadow .2s ease; }
+.fx-ripple { position: absolute; border-radius: 50%; background: currentColor; opacity: .25; transform: scale(0); pointer-events: none; z-index: -1; animation: fxRipple .6s ease-out forwards; }
+@keyframes fxRipple { to { transform: scale(1); opacity: 0; } }
+.fx .btn-primary::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%); transform: translateX(-120%); }
+.fx .btn-primary:hover::before { transition: transform .7s ease; transform: translateX(120%); }
+
+/* Cards: lift on touch, tilt with a soft glow under the mouse on computers */
+.fx .card:active, .fx .plan:active, .fx .addon:active { transform: scale(.985); }
+.fx-fine .card, .fx-fine .plan, .fx-fine .addon, .fx-fine .project, .fx-fine .review, .fx-fine .contact-card { will-change: transform; transform-style: preserve-3d; }
+.fx-fine .tilting { background-image: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 90, 54, .10), transparent 45%);
+  box-shadow: 0 22px 48px rgba(23, 19, 46, .14); border-color: #ffc9b8; transition: transform .08s linear, box-shadow .25s ease, border-color .25s ease; }
+.fx .icon { transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.fx .card:hover .icon, .fx .service-row:hover .icon, .fx .feature:hover .icon { transform: rotate(-8deg) scale(1.08); }
+.fx .chip { transition: transform .2s ease, background .2s ease, color .2s ease; }
+.fx-fine .chip:hover { transform: translateY(-3px); background: var(--coral); color: #fff; }
+.fx .faq details { transition: border-color .2s ease, box-shadow .2s ease; }
+.fx .faq details[open] { border-color: #ffc9b8; box-shadow: var(--shadow); }
+
+/* Shine across the "most chosen" badge */
+.fx .plan .badge { overflow: hidden; }
+.fx .plan .badge::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.6) 50%, transparent 65%); transform: translateX(-120%); animation: fxShine 3.6s ease-in-out infinite; }
+@keyframes fxShine { 0%, 60% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+
+/* Founder badge: slow turning colour ring */
+.fx .founder-pic { position: relative; isolation: isolate; }
+.fx .founder-pic::before { content: ""; position: absolute; inset: -8px; border-radius: 50%; z-index: -1;
+  background: conic-gradient(var(--coral), var(--amber), var(--teal), #8f7cff, var(--coral)); animation: fxSpin 8s linear infinite; opacity: .55; filter: blur(6px); }
+@keyframes fxSpin { to { transform: rotate(1turn); } }
+
+/* Dark band at the end of each page: glow circles drift */
+.fx .cta::before { animation: fxDrift 9s ease-in-out infinite alternate; }
+.fx .cta::after { animation: fxDrift 11s ease-in-out infinite alternate-reverse; }
+@keyframes fxDrift { from { transform: translate(0, 0) scale(1); } to { transform: translate(-40px, 30px) scale(1.15); } }
+
+/* Digi button breathes so visitors notice it */
+.fx .digi-launch::after { content: ""; position: absolute; right: 0; bottom: 0; width: 64px; height: 64px; border-radius: 50%; pointer-events: none;
+  box-shadow: 0 0 0 0 rgba(255, 90, 54, .45); animation: fxPulse 2.8s ease-out infinite; }
+@keyframes fxPulse { 0% { box-shadow: 0 0 0 0 rgba(255, 90, 54, .45); } 70%, 100% { box-shadow: 0 0 0 16px rgba(255, 90, 54, 0); } }
+
+/* Cursor ring that trails the mouse (computers only; the normal pointer stays) */
+.fx-ring, .fx-dot { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 9999; opacity: 0; transition: opacity .25s ease; }
+.fx-ring { width: 36px; height: 36px; border-radius: 50%; border: 2px solid rgba(255, 90, 54, .55); }
+.fx-ring::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: rgba(255, 90, 54, .12); transform: scale(0); transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+.fx-ring.big::after { transform: scale(1.5); }
+.fx-ring.press::after { transform: scale(.8); background: rgba(255, 90, 54, .25); }
+.fx-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--coral); }
+.fx-cursor-on .fx-ring, .fx-cursor-on .fx-dot { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fx *, .fx *::before, .fx *::after { animation: none !important; transition: none !important; }
+  .fx .rv, .fx .words .w { opacity: 1 !important; translate: none !important; }
+}
