@@ -116,6 +116,7 @@ section { padding: clamp(56px, 8vw, 96px) 0; }
 }
 /* Tamil words are longer, so the header folds into the menu button a little earlier */
 .menu a, .logo small { white-space: nowrap; }
+.lang-btn, .nav .btn.nav-cta, .theme-wrap { flex-shrink: 0; white-space: nowrap; }
 @media (min-width: 921px) and (max-width: 1240px) {
   html[lang="ta"] .menu-toggle { display: inline-flex; margin-left: auto; }
   html[lang="ta"] .menu {
