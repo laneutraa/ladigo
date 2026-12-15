@@ -1,11 +1,11 @@
 /* LaDigo colour themes: sets the saved theme before the page draws, then adds a picker to the header. */
 (function () {
   var THEMES = [
-    { id: "sunset", ta: "சூரியன் (இயல்பு)", en: "Sunset (default)", sw: ["#ff5a36", "#ffc23d", "#17132e"] },
+    { id: "sunset", ta: "சூரியன்", en: "Sunset", sw: ["#ff5a36", "#ffc23d", "#17132e"] },
     { id: "ocean", ta: "கடல்", en: "Ocean", sw: ["#2563eb", "#06b6d4", "#0f1e3d"] },
     { id: "forest", ta: "பசுமை", en: "Forest", sw: ["#16a34a", "#eab308", "#10261a"] },
     { id: "royal", ta: "ராஜ ஊதா", en: "Royal purple", sw: ["#7c3aed", "#ec4899", "#1e1238"] },
-    { id: "night", ta: "இரவு (dark)", en: "Night (dark)", sw: ["#0f0d1f", "#ec4b25", "#ffc23d"] }
+    { id: "night", ta: "இரவு (dark, இயல்பு)", en: "Night (dark, default)", sw: ["#0f0d1f", "#ec4b25", "#ffc23d"] }
   ];
   var KEY = "ladigo-theme", root = document.documentElement;
   function valid(id) { for (var i = 0; i < THEMES.length; i++) if (THEMES[i].id === id) return true; return false; }
@@ -16,7 +16,7 @@
   try { cur = new URLSearchParams(location.search).get("theme"); } catch (e) {}
   if (valid(cur)) { try { localStorage.setItem(KEY, cur); } catch (e) {} }
   else { try { cur = localStorage.getItem(KEY); } catch (e) {} }
-  if (!valid(cur)) cur = "sunset";
+  if (!valid(cur)) cur = "night"; /* Night (dark) is the default; a visitor's own choice still wins */
   apply(cur);
 
   function lang() { return root.lang === "en" ? "en" : "ta"; }
