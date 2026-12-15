@@ -18,7 +18,7 @@
   function L(ta, en) { return lang === "ta" ? ta : en; }
 
   /* ---------- mascot ---------- */
-  var FACE = '<svg class="face" viewBox="0 0 64 64" aria-hidden="true">' +
+  var FACE = '<svg class="face" viewBox="0 0 64 64" data-mood="normal" aria-hidden="true">' +
     '<circle cx="32" cy="32" r="30" fill="#ffe2d3"/>' +
     '<path d="M12 54 Q14 43 32 42 Q50 43 52 54 A30 30 0 0 1 12 54Z" fill="#1fa89a"/>' +
     '<path d="M27 42 L32 49 L37 42Z" fill="#fff"/>' +
@@ -27,9 +27,16 @@
     '<ellipse cx="32" cy="28.5" rx="10.5" ry="12" fill="#b9784f"/>' +
     '<path d="M21.5 27 Q22 17 32 16.5 Q41 17 42.5 25 Q37 22 33 19 Q29 24 21.5 27Z" fill="#2b1a14"/>' +
     '<path d="M25.5 25.6 Q27.5 24.6 29.5 25.6M34.5 25.6 Q36.5 24.6 38.5 25.6" stroke="#2b1a14" stroke-width="1.1" fill="none" stroke-linecap="round"/>' +
-    '<ellipse cx="27.6" cy="29" rx="1.4" ry="1.8" fill="#17132e"/><ellipse cx="36.4" cy="29" rx="1.4" ry="1.8" fill="#17132e"/>' +
+    /* eyes: one group per expression; fx.js moves .pupils toward the pointer and sets data-mood */
+    '<g data-m="normal"><g class="blink"><g class="pupils"><ellipse cx="27.6" cy="29" rx="1.4" ry="1.8" fill="#17132e"/><ellipse cx="36.4" cy="29" rx="1.4" ry="1.8" fill="#17132e"/>' +
+    '<circle cx="28.1" cy="28.3" r=".45" fill="#fff"/><circle cx="36.9" cy="28.3" r=".45" fill="#fff"/></g></g></g>' +
+    '<g data-m="happy" stroke="#17132e" stroke-width="1.4" fill="none" stroke-linecap="round"><path d="M26 29.8 Q27.6 27.4 29.2 29.8M34.8 29.8 Q36.4 27.4 38 29.8"/></g>' +
+    '<g data-m="wink"><ellipse cx="27.6" cy="29" rx="1.4" ry="1.8" fill="#17132e"/><path d="M34.8 29.4 Q36.4 30.8 38 29.4" stroke="#17132e" stroke-width="1.4" fill="none" stroke-linecap="round"/></g>' +
+    '<g data-m="wow"><circle cx="27.6" cy="29" r="2.1" fill="#17132e"/><circle cx="36.4" cy="29" r="2.1" fill="#17132e"/><circle cx="28.2" cy="28.3" r=".6" fill="#fff"/><circle cx="37" cy="28.3" r=".6" fill="#fff"/></g>' +
     '<circle cx="25.5" cy="33" r="1.8" fill="#ff7a6b" opacity=".35"/><circle cx="38.5" cy="33" r="1.8" fill="#ff7a6b" opacity=".35"/>' +
-    '<path d="M28.6 33.8 Q32 37 35.4 33.8" stroke="#6b2d1d" stroke-width="1.4" fill="#fff" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path data-m="normal" d="M28.6 33.8 Q32 37 35.4 33.8" stroke="#6b2d1d" stroke-width="1.4" fill="#fff" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path data-m="happy wink" d="M27.8 33.2 Q32 39.2 36.2 33.2Z" stroke="#6b2d1d" stroke-width="1.3" fill="#fff" stroke-linejoin="round"/>' +
+    '<ellipse data-m="wow" cx="32" cy="35.4" rx="1.7" ry="2.1" fill="#6b2d1d"/>' +
     '<circle cx="32" cy="22.6" r=".9" fill="#ff5a36"/>' +
     '<path d="M19.6 28 Q19 11 32 11 Q45 11 44.4 28" stroke="#17132e" stroke-width="2.2" fill="none"/>' +
     '<rect x="17.4" y="25" width="4.4" height="8" rx="2.2" fill="#ff5a36"/><rect x="42.2" y="25" width="4.4" height="8" rx="2.2" fill="#ff5a36"/>' +

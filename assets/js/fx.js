@@ -1,6 +1,6 @@
 /* LaDigo motion and hover effects. Our own code, no libraries.
    Phones get scroll reveals and tap ripples; mouse users also get tilt, glow,
-   magnetic buttons and a trailing cursor ring. Reduced-motion turns it all off. */
+   magnetic buttons and sparkles near the mouse. Reduced-motion turns it all off. */
 (function () {
   "use strict";
   var root = document.documentElement;
@@ -96,19 +96,65 @@
     setTimeout(function () { s.remove(); }, 650);
   }, { passive: true });
 
+  /* ---------- Digi's eyes and expressions ---------- */
+  var lookX = 0, lookY = 0, lookRaf = 0, moodTimer = 0, homeTimer = 0;
+  function lookNow() {
+    lookRaf = 0;
+    var fs = document.querySelectorAll("svg.face");
+    for (var i = 0; i < fs.length; i++) {
+      var f = fs[i], p = f.querySelector(".pupils"), r = f.getBoundingClientRect();
+      if (!p || !r.width) continue;
+      var dx = lookX - (r.left + r.width / 2), dy = lookY - (r.top + r.height * 0.45);
+      var d = Math.sqrt(dx * dx + dy * dy) || 1, k = Math.min(1, d / 160);
+      p.style.transform = "translate(" + (dx / d * 1.3 * k).toFixed(2) + "px," + (dy / d * 1.1 * k).toFixed(2) + "px)";
+    }
+  }
+  function look(x, y) { lookX = x; lookY = y; if (!lookRaf) lookRaf = requestAnimationFrame(lookNow); }
+  function lookHome() {
+    var ps = document.querySelectorAll("svg.face .pupils");
+    for (var i = 0; i < ps.length; i++) ps[i].style.transform = "";
+  }
+  function mood(m) {
+    var fs = document.querySelectorAll("svg.face");
+    for (var i = 0; i < fs.length; i++) fs[i].setAttribute("data-mood", m);
+  }
+  var MOODS = ["happy", "wink", "wow"], lastMood = "";
+  document.addEventListener("click", function (e) {
+    var t = e.target && e.target.closest ? e.target.closest("a, button, summary, [role=button]") : null;
+    if (!t) return;
+    var m = MOODS[(Math.random() * MOODS.length) | 0];
+    if (m === lastMood) m = MOODS[(MOODS.indexOf(m) + 1) % MOODS.length];
+    lastMood = m; mood(m);
+    clearTimeout(moodTimer);
+    moodTimer = setTimeout(function () { mood("normal"); }, 1200);
+  }, true);
+  /* on phones the eyes turn toward the tap, then look ahead again */
+  document.addEventListener("pointerdown", function (e) {
+    if (e.pointerType === "mouse") return;
+    look(e.clientX, e.clientY);
+    clearTimeout(homeTimer);
+    homeTimer = setTimeout(lookHome, 1600);
+  }, { passive: true });
+
   /* ---------- mouse-only effects ---------- */
   if (fine) {
-    var ring = document.createElement("div"), dot = document.createElement("div");
-    ring.className = "fx-ring"; dot.className = "fx-dot";
-    ring.setAttribute("aria-hidden", "true"); dot.setAttribute("aria-hidden", "true");
-    document.body.appendChild(ring); document.body.appendChild(dot);
-    var mx = -100, my = -100, rx = -100, ry = -100, tiltEl = null, magEl = null, raf = 0;
+    var mx = -100, my = -100, tiltEl = null, magEl = null;
     var stage = document.querySelector(".phone-stage");
 
-    function loop() {
-      rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
-      ring.style.transform = "translate(" + (rx - 18) + "px," + (ry - 18) + "px)";
-      raf = Math.abs(mx - rx) + Math.abs(my - ry) > 0.4 ? requestAnimationFrame(loop) : 0;
+    /* small sparkles near the pointer: a few at a time, each removed when its animation ends */
+    var COLORS = ["coral", "amber", "pink", "teal"], alive = 0, lastX = -999, lastY = -999, lastT = 0;
+    function spark(x, y, spread) {
+      if (alive > 22) return;
+      var s = document.createElement("span"), size = 6 + Math.random() * 8;
+      s.className = "fx-spark"; s.setAttribute("aria-hidden", "true");
+      s.style.left = (x - size / 2) + "px"; s.style.top = (y - size / 2) + "px";
+      s.style.width = s.style.height = size.toFixed(1) + "px";
+      s.style.setProperty("--dx", ((Math.random() - 0.5) * spread).toFixed(1) + "px");
+      s.style.setProperty("--dy", (8 + Math.random() * spread * 0.7).toFixed(1) + "px");
+      s.style.setProperty("--c", "var(--" + COLORS[(Math.random() * COLORS.length) | 0] + ")");
+      alive++;
+      s.addEventListener("animationend", function () { s.remove(); alive--; });
+      document.body.appendChild(s);
     }
 
     function resetTilt(el) {
@@ -120,12 +166,13 @@
     document.addEventListener("pointermove", function (e) {
       if (e.pointerType && e.pointerType !== "mouse") return;
       mx = e.clientX; my = e.clientY;
-      dot.style.transform = "translate(" + (mx - 3) + "px," + (my - 3) + "px)";
-      root.classList.add("fx-cursor-on");
-      if (!raf) raf = requestAnimationFrame(loop);
+      look(mx, my);
+      var now = e.timeStamp || Date.now();
+      if (now - lastT > 30 && Math.abs(mx - lastX) + Math.abs(my - lastY) > 16) {
+        spark(mx, my, 40); lastX = mx; lastY = my; lastT = now;
+      }
 
       var t = e.target.closest ? e.target : null;
-      ring.classList.toggle("big", !!(t && t.closest("a, button, summary, select, input, textarea, label")));
 
       var c = t && t.closest(TILT);
       if (c && (c.closest(".digi") || !c.offsetWidth)) c = null;
@@ -157,10 +204,10 @@
       }
     }, { passive: true });
 
-    document.addEventListener("pointerleave", function () { root.classList.remove("fx-cursor-on"); });
-    document.addEventListener("mouseout", function (e) { if (!e.relatedTarget) root.classList.remove("fx-cursor-on"); });
-    document.addEventListener("pointerdown", function () { ring.classList.add("press"); }, { passive: true });
-    document.addEventListener("pointerup", function () { ring.classList.remove("press"); }, { passive: true });
+    document.addEventListener("pointerdown", function (e) {
+      if (e.pointerType && e.pointerType !== "mouse") return;
+      for (var i = 0; i < 6; i++) spark(e.clientX, e.clientY, 70);
+    }, { passive: true });
   }
 
   function boot() {
