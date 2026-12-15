@@ -114,6 +114,19 @@ section { padding: clamp(56px, 8vw, 96px) 0; }
   .menu.open { display: flex; }
   .menu a { padding: 12px 14px; }
 }
+/* Tamil words are longer, so the header folds into the menu button a little earlier */
+.menu a, .logo small { white-space: nowrap; }
+@media (min-width: 921px) and (max-width: 1240px) {
+  html[lang="ta"] .menu-toggle { display: inline-flex; margin-left: auto; }
+  html[lang="ta"] .menu {
+    display: none; position: absolute; left: 0; right: 0; top: 72px;
+    background: var(--bg); flex-direction: column; padding: 12px 4vw 20px;
+    border-bottom: 1px solid var(--line); box-shadow: var(--shadow);
+  }
+  html[lang="ta"] .menu.open { display: flex; }
+  html[lang="ta"] .menu a { padding: 12px 14px; }
+}
+@media (min-width: 921px) and (max-width: 1100px) { .nav { gap: 12px; } .menu a { padding: 8px 10px; } }
 
 /* Hero */
 .hero { padding-top: clamp(40px, 6vw, 72px); overflow: hidden; }
@@ -540,4 +553,4 @@ html[data-theme="night"] .i-amber, html[data-theme="night"] .i-teal, html[data-t
 .theme-pop button[aria-pressed="true"]::after { content: "✓"; margin-left: auto; color: var(--link); }
 .theme-pop i { width: 22px; height: 22px; border-radius: 50%; flex: none; border: 1px solid rgba(0, 0, 0, .12); }
 @media (max-width: 520px) { .nav { gap: 10px; } .theme-btn { width: 34px; height: 34px; } }
-@media (max-width: 400px) { .logo small { display: none; } }
+@media (max-width: 460px) { .logo small { display: none; } }
