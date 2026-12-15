@@ -16,7 +16,7 @@ window.LADIGO = {
   whatsappDisplay: "+91 86810 03310",
   phone: "+91 86810 03310",
   email: "",             // e.g. "hello@ladigo.in" (placeholder: not set yet)
-  area: { en: "Tamil Nadu, India", ta: "தமிழ்நாடு, இந்தியா" },
+  area: { en: "Theni District, Tamil Nadu", ta: "தேனி மாவட்டம், தமிழ்நாடு" },
 
   // Monthly plans (PLACEHOLDER PRICES, in rupees, waiting for VP to confirm)
   plans: [
