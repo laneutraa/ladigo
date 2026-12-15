@@ -36,6 +36,11 @@
     phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>',
     mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
     pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>',
+    web: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.01M9 6.5h.01"/><path d="m9 13-2 2 2 2M15 13l2 2-2 2"/></svg>',
+    code: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 8h4M7 11h7M15 8h2"/></svg>',
+    ai: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18.5 9.5l-4.7 1.9L12 16l-1.8-4.6L5.5 9.5l4.7-1.9z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8zM5 16l.6 1.4L7 18l-1.4.6L5 20l-.6-1.4L3 18l1.4-.6z"/></svg>',
+    seo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/><path d="M7.5 12.5l2-2 1.5 1.5 2.5-3"/></svg>',
+    brand: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17l-5.9 3 1.2-6.5L2.5 8.9 9.1 8z"/></svg>',
     menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
   };
   window.LADIGO_ICONS = I;
@@ -90,7 +95,7 @@
         '<div class="foot-grid">' +
           "<div>" +
             '<a class="logo" href="index.html">' + LOGO + "<span>LaDigo<small>" + L("உங்கள் கடைக்கான Digital Marketing", "Digital marketing for your shop") + "</small></span></a>" +
-            '<p style="margin-top:14px">' + L("தமிழ்நாட்டின் உள்ளூர் கடைகளுக்கு reels, posts, Google Maps. நாங்கள் shoot செய்து, edit செய்து, post செய்கிறோம்.", "Reels, posts and Google Maps for local shops in Tamil Nadu. We shoot, edit and post for you.") + "</p>" +
+            '<p style="margin-top:14px">' + L("தமிழ்நாட்டின் உள்ளூர் வியாபாரங்களுக்கு reels, posts, Google Maps, website, software. நாங்கள் உருவாக்கி, நடத்தி, வளர்க்கிறோம்.", "Reels, posts, Google Maps, websites and software for local businesses in Tamil Nadu. We build it, run it and help it grow.") + "</p>" +
           "</div>" +
           "<div><h3>" + L("பக்கங்கள்", "Pages") + "</h3><ul>" + NAV.map(function (n) { return '<li><a href="' + n.href + '">' + n[lang] + "</a></li>"; }).join("") + "</ul></div>" +
           "<div><h3>" + L("தொடர்புக்கு", "Get in touch") + "</h3><ul>" + contact + "</ul></div>" +
@@ -126,6 +131,9 @@
     });
     document.querySelectorAll("[data-ig]").forEach(function (a) { a.href = C.instagram; });
     document.querySelectorAll("[data-ig-dm]").forEach(function (a) { a.href = C.instagramDm; });
+    document.querySelectorAll("[data-wa]").forEach(function (a) {
+      if (C.whatsapp) a.href = "https://wa.me/" + C.whatsapp; else a.hidden = true;
+    });
   }
 
   /* ---------- plans ---------- */
@@ -158,6 +166,79 @@
     }
   }
 
+  /* ---------- websites, software and care plans (pricing page) ---------- */
+  function oneTime(p) {
+    return p.from ? L(rupees(p.price) + " முதல்", "From " + rupees(p.price)) : rupees(p.price);
+  }
+  function card(p, priceHtml, btn) {
+    return '<article class="plan' + (p.popular ? " popular" : "") + '">' +
+      (p.popular ? '<span class="badge">' + L("அதிகம் தேர்வு செய்யப்படுவது", "Most chosen") + "</span>" : "") +
+      "<h3>" + t(p.name) + "</h3>" +
+      '<p class="for">' + t(p.for) + "</p>" +
+      '<div class="price">' + priceHtml + "</div>" +
+      "<ul>" + p.features[lang].map(function (f) { return "<li>" + f + "</li>"; }).join("") + "</ul>" +
+      '<a class="btn ' + (p.popular ? "btn-primary" : "btn-ghost") + '" href="contact.html?plan=' + p.id + '">' + btn + "</a>" +
+    "</article>";
+  }
+  function renderWeb() {
+    var w = document.getElementById("web-packages");
+    if (w && C.webPackages) {
+      w.innerHTML = C.webPackages.map(function (p) {
+        return card(p, oneTime(p) + " <span>" + L("ஒருமுறை", "one time") + "</span>", L("இதைப் பற்றிக் கேட்க", "Ask about this"));
+      }).join("");
+    }
+    var wa = document.getElementById("web-addons");
+    if (wa && C.webAddons) {
+      wa.innerHTML = C.webAddons.map(function (a) {
+        return '<div class="addon"><h3>' + t(a.name) + '</h3><div class="amt">' + rupees(a.price) + " <span>" + t(a.unit) + "</span></div><p>" + t(a.note) + "</p></div>";
+      }).join("");
+    }
+    var m = document.getElementById("maintenance");
+    if (m && C.maintenance) {
+      m.innerHTML = C.maintenance.map(function (p) {
+        return card(p, rupees(p.price) + " <span>/ " + L("மாதம்", "month") + "</span>", L("இந்த plan வேண்டும்", "Choose this plan"));
+      }).join("");
+    }
+  }
+
+  /* ---------- real projects and reviews (home page; hidden while empty) ---------- */
+  function esc(s) { return String(s || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function renderProof() {
+    var ps = document.getElementById("projects-sec"), pl = document.getElementById("projects");
+    if (ps && pl) {
+      var P = C.projects || [];
+      ps.hidden = !P.length;
+      pl.innerHTML = P.map(function (p) {
+        return '<div class="card project">' +
+          (p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(t(p.title)) + '" loading="lazy">' : "") +
+          "<h3>" + esc(t(p.title)) + "</h3>" + (p.type ? "<p>" + esc(t(p.type)) + "</p>" : "") +
+          (p.link ? '<a class="more" href="' + esc(p.link) + '" target="_blank" rel="noopener">' + L("பார்க்க →", "View →") + "</a>" : "") +
+        "</div>";
+      }).join("");
+    }
+    var rs = document.getElementById("reviews-sec"), rl = document.getElementById("reviews");
+    if (rs && rl) {
+      var V = C.reviews || [];
+      rs.hidden = !V.length;
+      rl.innerHTML = V.map(function (r) {
+        return '<figure class="card review"><blockquote>"' + esc(t(r.text)) + '"</blockquote><figcaption><b>' + esc(r.name) + "</b>" +
+          (r.shop ? "<span>" + esc(t(r.shop)) + "</span>" : "") + "</figcaption></figure>";
+      }).join("");
+    }
+  }
+
+  /* ---------- the person behind LaDigo (about page) ---------- */
+  function renderFounder() {
+    if (!C.founder) return;
+    var name = t(C.founder.name);
+    document.querySelectorAll("[data-founder]").forEach(function (el) { el.textContent = name; });
+    var pic = document.getElementById("founder-pic");
+    if (pic) {
+      pic.innerHTML = C.founder.photo ? '<img src="' + esc(C.founder.photo) + '" alt="' + esc(name) + '">'
+        : '<span aria-hidden="true">' + L("மூ", "M") + "</span>";
+    }
+  }
+
   /* ---------- contact page ---------- */
   function renderContact() {
     var cards = document.getElementById("contact-cards");
@@ -174,7 +255,9 @@
       var cur = sel.value || new URLSearchParams(location.search).get("plan") || "";
       sel.innerHTML = '<option value="">' + L("இன்னும் முடிவு செய்யவில்லை", "Not sure yet") + "</option>" +
         C.plans.map(function (p) { return '<option value="' + p.id + '">' + t(p.name) + " (" + rupees(p.price) + " / " + L("மாதம்", "month") + ")</option>"; }).join("") +
-        '<option value="oneoff">' + L("ஒருமுறை சேவை மட்டும்", "A one-off service only") + "</option>";
+        '<option value="oneoff">' + L("ஒருமுறை சேவை மட்டும்", "A one-off service only") + "</option>" +
+        (C.webPackages || []).map(function (p) { return '<option value="' + p.id + '">' + t(p.name) + " (" + oneTime(p) + ")</option>"; }).join("") +
+        (C.maintenance || []).map(function (p) { return '<option value="' + p.id + '">' + L("Website பராமரிப்பு: ", "Website care: ") + t(p.name) + " (" + rupees(p.price) + " / " + L("மாதம்", "month") + ")</option>"; }).join("");
       sel.value = cur;
     }
   }
@@ -215,6 +298,9 @@
     renderFooter();
     applyText();
     renderPlans();
+    renderWeb();
+    renderProof();
+    renderFounder();
     renderContact();
     bindContactForm();
     var note = document.getElementById("form-note");

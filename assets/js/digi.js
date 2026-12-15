@@ -65,13 +65,23 @@
     about: { href: "about.html", ta: "எங்களைப் பற்றி", en: "About us" },
     insta: { href: C.instagramDm, ta: "Instagram-இல் message", en: "Message on Instagram", ext: true },
     maps: { href: "services.html#maps", ta: "Google Maps சேவை", en: "Google Maps service" },
-    ads: { href: "services.html#ads", ta: "Ads சேவை", en: "Ads service" }
+    ads: { href: "services.html#ads", ta: "Ads சேவை", en: "Ads service" },
+    web: { href: "services.html#web", ta: "Website சேவை", en: "Website service" },
+    webprice: { href: "pricing.html#websites", ta: "Website விலைகள்", en: "Website prices" },
+    care: { href: "pricing.html#care", ta: "பராமரிப்பு plans", en: "Care plans" },
+    soft: { href: "services.html#software", ta: "Software சேவை", en: "Software service" },
+    ai: { href: "services.html#ai", ta: "AI சேவை", en: "AI service" },
+    seo: { href: "services.html#seo", ta: "SEO சேவை", en: "SEO service" },
+    brand: { href: "services.html#brand", ta: "Branding சேவை", en: "Branding service" },
+    founder: { href: "about.html#founder-sec", ta: "எங்களைப் பற்றி", en: "About us" }
   };
+  function webPrice(p) { return p.from ? L(rupees(p.price) + " முதல்", "from " + rupees(p.price)) : rupees(p.price); }
+  function founderName() { return C.founder ? t(C.founder.name) : "Moovendran"; }
 
   var TOPICS = [
     { id: "enquiry", flow: true, keys: ["enquiry", "enquire", "inquiry", "inquire", "send enquiry", "send an enquiry", "interested", "book", "booking", "quote", "call me", "call back", "callback", "whatsapp enquiry", "enquiry anuppu", "விசாரணை", "விசாரிக்க", "சேர விருப்பம்", "பதிவு"] },
     { id: "greet", keys: ["hi", "hello", "hey", "hai", "vanakkam", "vanakam", "வணக்கம்", "good morning", "good evening"],
-      answer: function () { return L("வணக்கம்! நான் டிஜி. LaDigo-வின் plans, விலை, reels, Google Maps பற்றி கேளுங்கள்.", "Vanakkam! I'm Digi. Ask me about LaDigo's plans, prices, reels or Google Maps."); } },
+      answer: function () { return L("வணக்கம்! நான் டிஜி. LaDigo-வின் plans, விலை, reels, Google Maps, website பற்றி கேளுங்கள்.", "Vanakkam! I'm Digi. Ask me about LaDigo's plans, prices, reels, Google Maps or websites."); } },
     { id: "who", keys: ["who are you", "about", "ladigo", "லாடிகோ", "yaar", "யார்", "company", "agency", "what is"],
       answer: function () { return L("LaDigo தமிழ்நாட்டின் உள்ளூர் கடைகளுக்கான digital marketing சேவை. உங்கள் கடைக்கு வந்து reels shoot செய்து, edit செய்து, Instagram, Facebook, Google Maps-இல் post செய்கிறோம். எல்லாம் தமிழில், WhatsApp வழியாக.", "LaDigo is a digital marketing service for local shops in Tamil Nadu. We come to your shop, shoot reels, edit them and post them on Instagram, Facebook and Google Maps. All in Tamil, over WhatsApp."); },
       links: ["about", "services"] },
@@ -101,8 +111,41 @@
           C.addons.map(function (a) { return "• " + t(a.name) + ": " + rupees(a.price) + " " + t(a.unit); }).join("\n");
       }, links: ["pricing"] },
     { id: "services", keys: ["service", "services", "what do you do", "what you do", "enna panreenga", "enna pannuveenga", "enna seiveenga", "offer", "சேவை", "என்ன செய்", "work"],
-      answer: function () { return L("நாங்கள் செய்வது:\n• Reels shoot\n• Video editing\n• Instagram, Facebook நிர்வாகம்\n• Google Maps profile\n• Ads (விளம்பரம்)\n• மாதாந்திர வளர்ச்சித் திட்டம்", "What we do:\n• Reel shoots\n• Video editing\n• Instagram and Facebook management\n• Google Maps profile\n• Ads\n• A monthly growth plan"); },
+      answer: function () { return L("நாங்கள் செய்வது:\n• Reels shoot\n• Video editing\n• Instagram, Facebook நிர்வாகம்\n• Google Maps profile\n• Ads (விளம்பரம்)\n• மாதாந்திர வளர்ச்சித் திட்டம்\n• Website, web app\n• Software, SaaS\n• AI chat உதவியாளர்\n• SEO, branding", "What we do:\n• Reel shoots\n• Video editing\n• Instagram and Facebook management\n• Google Maps profile\n• Ads\n• A monthly growth plan\n• Websites and web apps\n• Software and SaaS\n• AI chat helpers\n• SEO and branding"); },
       links: ["services"] },
+    { id: "web", keys: ["website", "websites", "web site", "webpage", "web page", "landing page", "site", "domain", "online shop", "e-commerce", "ecommerce", "catalogue", "catalog", "web", "வெப்சைட்", "இணையதள", "இணைய"],
+      answer: function () {
+        return L("உங்கள் வியாபாரத்துக்கு phone-இல் வேகமாகத் திறக்கும் website, தமிழ், English-இல் உருவாக்குகிறோம். ஒருமுறைக் கட்டணம்:", "We build websites for your business that open fast on phones, in Tamil and English. One-time prices:") + "\n" +
+          (C.webPackages || []).map(function (p) { return "• " + t(p.name) + ": " + webPrice(p); }).join("\n") + "\n" +
+          L("Domain, hosting தனி. பிறகு பராமரிப்பு plan மாதம் " + rupees((C.maintenance || [{ price: 0 }])[0].price) + " முதல்.", "Domain and hosting are extra. Care plans after launch start at " + rupees((C.maintenance || [{ price: 0 }])[0].price) + " a month.");
+      }, links: ["webprice", "web", "enq"] },
+    { id: "soft", keys: ["software", "saas", "app", "apps", "application", "web app", "webapp", "mobile app", "billing", "booking system", "inventory", "stock", "crm", "erp", "attendance", "சாப்ட்வேர்", "மென்பொருள்"],
+      answer: function () {
+        var a = null; (C.webPackages || []).forEach(function (p) { if (p.id === "web-app") a = p; });
+        return L("Billing, booking, stock, வாடிக்கையாளர் பட்டியல் போன்ற வேலைகளுக்கு எளிய software, web app உருவாக்குகிறோம். பலருக்கு விற்கும் SaaS product-ஐயும் செய்யலாம். முதலில் உங்களுடன் பேசி தேவையை எழுதுவோம்.", "We build simple software and web apps for billing, booking, stock, customer lists and more. We can also build a SaaS product you sell to many customers. First we talk it through and write down what it needs.") +
+          (a ? "\n" + L("விலை: ", "Price: ") + webPrice(a) + L(", வசதிகளைப் பொறுத்தது.", ", depending on the features.") : "");
+      }, links: ["soft", "enq"] },
+    { id: "ai", keys: ["ai", "a.i", "artificial intelligence", "chatbot", "chat bot", "bot", "automation", "automate", "auto reply", "gpt", "chatgpt", "செயற்கை நுண்ணறிவு"],
+      answer: function () {
+        var c = null; (C.webAddons || []).forEach(function (x) { if (x.id === "aichat") c = x; });
+        return L("AI-ஐ உங்கள் நேரத்தை மிச்சமாக்கப் பயன்படுத்துகிறோம்: உங்கள் website-இல் என்னைப் போன்ற chat உதவியாளர், WhatsApp-இல் தானியங்கி பதில்கள், caption, post எழுத உதவி. தமிழ், English இரண்டிலும்.", "We use AI to save you time: a chat helper like me on your website, automatic replies on WhatsApp, and help writing captions and posts. In Tamil and English.") +
+          (c ? "\n" + t(c.name) + ": " + rupees(c.price) + " " + t(c.unit) : "");
+      }, links: ["ai", "enq"] },
+    { id: "seo", keys: ["seo", "search engine", "google ranking", "ranking", "rank", "first page", "top of google", "organic", "google search", "keywords"],
+      answer: function () { return L("SEO மூலம் Google-இல் உங்கள் தொழிலைத் தேடுபவர்கள் உங்கள் website-ஐக் கண்டுபிடிக்க உதவுகிறோம்: உங்கள் ஊர், தொழிலுக்கான தேடல் வார்த்தைகள், வேகமான பக்கங்கள், Search Console, Analytics அமைப்பு, மாத அறிக்கை. Business website-இல் அடிப்படை SEO சேர்ந்துள்ளது.", "With SEO we help people searching Google for your trade find your website: search words for your town and trade, fast pages, Search Console and Analytics set up, and a monthly report. Basic SEO comes with the Business website."); },
+      links: ["seo", "webprice"] },
+    { id: "brand", keys: ["brand", "branding", "personal brand", "personal branding", "logo", "brand kit", "identity", "linkedin", "பிராண்ட்", "லோகோ"],
+      answer: function () { return L("Brand, personal branding: logo, நிறங்கள், font அடங்கிய brand kit, உங்கள் கதையை உங்கள் குரலில் சொல்லும் content, எல்லா profile-களிலும் ஒரே தோற்றம்.", "Brand and personal branding: a brand kit with your logo, colours and fonts, content that tells your story in your own voice, and one look across all your profiles."); },
+      links: ["brand", "enq"] },
+    { id: "care", keys: ["maintenance", "maintain", "care plan", "amc", "website update", "update my website", "hosting", "backup", "பராமரிப்பு"],
+      answer: function () {
+        return L("Website தொடங்கிய பிறகு பராமரிப்பு plans (மாதம்):", "Website care plans after launch (a month):") + "\n" +
+          (C.maintenance || []).map(function (p) { return "• " + t(p.name) + ": " + rupees(p.price); }).join("\n") + "\n" +
+          L("Hosting, பாதுகாப்பு updates, மாற்றங்கள், backup அடங்கும்.", "They cover hosting, security updates, changes and backups.");
+      }, links: ["care"] },
+    { id: "founder", keys: ["moovendran", "moovendhan", "moovendiran", "moovi", "owner", "founder", "ceo", "who runs", "who is behind", "behind ladigo", "மூவேந்திரன்", "மூவேந்தன்", "உரிமையாளர்", "நிறுவனர்"],
+      answer: function () { var n = founderName(); return L("LaDigo-வை வழிநடத்துபவர் " + n + ". உங்கள் கடை, website அல்லது புதிய idea பற்றி " + n + "-இடம் WhatsApp அல்லது Instagram-இல் நேரடியாகப் பேசலாம்.", "LaDigo is led by " + n + ". You can talk to " + n + " directly on WhatsApp or Instagram about your shop, your website or a new idea."); },
+      links: ["founder", "enq", "insta"] },
     { id: "maps", keys: ["google", "maps", "map", "gbp", "business profile", "review", "reviews", "near me", "search", "கூகுள்", "மேப்", "ரிவ்யூ"],
       answer: function () {
         var g = addon("gbp");
@@ -166,6 +209,7 @@
       // specific plan names beat the general price topic
       if (score && (tp.id === "starter" || tp.id === "growth" || tp.id === "pro")) score += 1.5;
       if (score && tp.id === "oneoff") score += 1;
+      if (score && (tp.id === "care" || tp.id === "founder")) score += 1;
       if (score > bestScore) { bestScore = score; best = tp; }
     });
     return best;
@@ -195,6 +239,7 @@
 
   var CHIPS = [
     { ta: "விலை", en: "Prices", q: { ta: "விலை எவ்வளவு?", en: "What are your prices?" } },
+    { ta: "Website", en: "Website", q: { ta: "Website செய்து தருவீர்களா? விலை என்ன?", en: "Can you build a website? What does it cost?" } },
     { ta: "Reels", en: "Reels", q: { ta: "Reels எத்தனை கிடைக்கும்?", en: "How many reels do I get?" } },
     { ta: "Google Maps", en: "Google Maps", q: { ta: "Google Maps-இல் என் கடை வருமா?", en: "Can you put my shop on Google Maps?" } },
     { ta: "எப்படித் தொடங்குவது?", en: "How to start?", q: { ta: "எப்படித் தொடங்குவது?", en: "How do I get started?" } },
@@ -300,7 +345,7 @@
     { key: "name", q: function () { return L("சரி! WhatsApp-இல் அனுப்ப ஒரு சிறிய enquiry தயார் செய்வோம். உங்கள் பெயர் என்ன?", "Sure! Let's get a short enquiry ready to send on WhatsApp. What's your name?"); } },
     { key: "shop", q: function () { return L("உங்கள் கடையின் பெயர்?", "What's your shop called?"); }, skip: true },
     { key: "town", q: function () { return L("எந்த ஊர்?", "Which town is it in?"); }, skip: true },
-    { key: "need", q: function () { return L("உங்களுக்கு என்ன தேவை? (எ.கா. reels, Google Maps, Instagram page)", "What do you need? (e.g. reels, Google Maps, an Instagram page)"); }, skip: true },
+    { key: "need", q: function () { return L("உங்களுக்கு என்ன தேவை? (எ.கா. reels, Google Maps, website)", "What do you need? (e.g. reels, Google Maps, a website)"); }, skip: true },
     { key: "plan", q: function () { return L("எந்த plan-இல் விருப்பம்?", "Which plan are you interested in?"); }, plans: true }
   ];
   function label(k) {
@@ -333,6 +378,7 @@
     if (st.plans) {
       C.plans.forEach(function (p) { o.push({ label: t(p.name), run: function () { answerStep(t(p.name) + " (" + rupees(p.price) + " / " + L("மாதம்", "month") + ")"); } }); });
       o.push({ label: L("ஒருமுறை சேவை", "One-off service"), run: function () { answerStep(L("ஒருமுறை சேவை மட்டும்", "A one-off service only")); } });
+      o.push({ label: L("Website / software", "Website / software"), run: function () { answerStep(L("Website அல்லது software", "A website or software")); } });
       o.push({ label: L("இன்னும் முடிவு செய்யவில்லை", "Not sure yet"), run: function () { answerStep(L("இன்னும் முடிவு செய்யவில்லை", "Not sure yet")); } });
     } else if (st.skip) {
       o.push({ label: L("தவிர்", "Skip"), run: function () { answerStep(""); } });
