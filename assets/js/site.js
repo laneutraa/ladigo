@@ -184,7 +184,8 @@
     var w = document.getElementById("web-packages");
     if (w && C.webPackages) {
       w.innerHTML = C.webPackages.map(function (p) {
-        return card(p, oneTime(p) + " <span>" + L("ஒருமுறை", "one time") + "</span>", L("இதைப் பற்றிக் கேட்க", "Ask about this"));
+        var amt = p.from ? L(rupees(p.price) + " <span>முதல்</span>", "<span>From</span> " + rupees(p.price)) : rupees(p.price);
+        return card(p, amt + ' <span class="unit">' + L("ஒருமுறைக் கட்டணம்", "one-time fee") + "</span>", L("இதைப் பற்றிக் கேட்க", "Ask about this"));
       }).join("");
     }
     var wa = document.getElementById("web-addons");

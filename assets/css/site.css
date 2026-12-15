@@ -369,3 +369,7 @@ textarea { min-height: 110px; resize: vertical; }
 .review figcaption b { display: block; color: var(--ink); }
 .review figcaption span { color: var(--muted); font-size: .92rem; }
 .review { margin: 0; }
+.plans.web4 .plan { padding: 30px 22px; }
+.plans.web4 .price { font-size: 2rem; line-height: 1.25; }
+.plans.web4 .price .unit { display: block; font-size: .9rem; margin-top: 2px; }
+.plans.web4 .badge { white-space: nowrap; font-size: .72rem; left: 18px; }
