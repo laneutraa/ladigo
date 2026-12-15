@@ -443,10 +443,12 @@ textarea { min-height: 110px; resize: vertical; }
 @keyframes fxShine { 0%, 60% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
 
 /* Founder badge: slow turning colour ring */
-.fx .founder-pic { position: relative; isolation: isolate; }
-.fx .founder-pic::before { content: ""; position: absolute; inset: -8px; border-radius: 50%; z-index: -1;
-  background: conic-gradient(var(--coral), var(--amber), var(--teal), #8f7cff, var(--coral)); animation: fxSpin 8s linear infinite; opacity: .55; filter: blur(6px); }
-@keyframes fxSpin { to { transform: rotate(1turn); } }
+.fx .founder-pic { animation: fxHalo 6s ease-in-out infinite; }
+@keyframes fxHalo {
+  0%, 100% { box-shadow: 0 0 0 6px rgba(255, 90, 54, .28), 0 0 34px 6px rgba(255, 90, 54, .22), var(--shadow); }
+  33% { box-shadow: 0 0 0 6px rgba(255, 178, 36, .32), 0 0 34px 6px rgba(255, 178, 36, .24), var(--shadow); }
+  66% { box-shadow: 0 0 0 6px rgba(20, 184, 166, .28), 0 0 34px 6px rgba(20, 184, 166, .22), var(--shadow); }
+}
 
 /* Dark band at the end of each page: glow circles drift */
 .fx .cta::before { animation: fxDrift 9s ease-in-out infinite alternate; }
